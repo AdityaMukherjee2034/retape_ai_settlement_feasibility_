@@ -1,0 +1,7 @@
+{
+  "creditor": "ImpossibleCo",
+  "current_balance_cents": 100000,
+  "original_balance_cents": 100000,
+  "settlement_pct": 1.0,
+  "first_payment_date": "2026-01-31"
+}
