@@ -69,6 +69,32 @@ best valid staircase is selected by the same early-payment objective.
   monthly cadence.
 - Decimal `ROUND_HALF_UP` is used for assignment-specified rounding rather than
   Python's default banker's rounding.
+  
+## Alternatives Considered
+
+- Greedy-only: simple, but can miss feasible schedules because early
+  decisions affect later cash availability.
+- Dynamic programming: possible, but unnecessary for the small payment
+  limits in this assignment.
+- Linear programming: expressive, but adds complexity and dependencies
+  that aren't needed here.
+- Enumeration + simulation: chosen because payment counts and staircase
+  segments are small, making the approach transparent and easy to validate.
+
+## Known Edge Cases
+
+The implementation considers:
+- same-day credits and debits
+- balance reaching exactly zero
+- end-of-month payment cadence
+- February / shorter months
+- exact settlement sums and remainder cents
+- payment minimums and tier transitions
+- token-payment limits
+- maximum payment/segment limits
+- program-fee timing
+- horizon limits
+- insufficient funds requiring Part 2
 
 ## Complexity
 
